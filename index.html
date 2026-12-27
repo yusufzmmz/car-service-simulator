@@ -553,6 +553,93 @@ body.tutorial-active #guide,body.tutorial-active #clipboard{display:none!importa
 body.cinematic #tutorial-skip{display:none}
 @media (max-width:760px){#tutorial-skip{top:178px}}
 
+/* ===== Clean HUD v2 (27 Dec, owner: "fitur-fiturnya mengganggu") =====
+   Same features, far less on screen: secondary pills and the duplicate
+   clipboard are hidden, icon buttons are small and translucent until
+   hovered, objective/quest/action are compact, side buttons shrink.
+   Emotion panel shows only when it matters (emotion.js). */
+#game::after{background:radial-gradient(ellipse at center,transparent 68%,rgba(4,8,16,.18) 100%)}
+body.cinematic #game::after{background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.38) 100%)}
+#hud-top{gap:5px;padding:8px 10px;background:linear-gradient(180deg,rgba(6,12,24,.55),transparent)}
+#hud-day,#hud-jobs,#hud-usd,#hud-reputation,#tier-label{display:none!important}
+#hud-top .pill{font-size:13px;padding:5px 10px;background:rgba(10,14,20,.72)}
+#xp-wrap{height:26px;max-width:190px;min-width:96px;background:rgba(10,14,20,.72)}
+.icon-btn{width:34px;height:34px;font-size:15px;opacity:.62;background:rgba(10,14,20,.72)}
+.icon-btn:hover,.icon-btn:focus-visible{opacity:1}
+.icon-btn .kbd{display:none}
+#objective{top:50px;max-width:min(460px,52vw);font-size:13.5px;padding:6px 13px 7px 11px;
+  background:rgba(10,14,20,.78)}
+#objective::before{font-size:9px;letter-spacing:1.8px}
+#job-card{top:50px;left:10px;width:248px;max-width:248px;padding:10px 12px;
+  background:rgba(10,14,20,.78)}
+#job-title{font-size:15px}
+#job-desc{font-size:12px}
+#job-tasks li{font-size:12.5px;padding:3.5px 0}
+#job-reward{font-size:12.5px}
+#clipboard{display:none!important}
+#emotion-hud{top:50px!important;right:10px!important;width:232px!important;
+  background:rgba(10,14,20,.78)!important}
+#btn-call-car{top:58px!important;right:10px!important;padding:6px 10px!important;
+  font-size:12px!important;opacity:.78;background:rgba(10,14,20,.78)!important}
+#btn-fleet{top:94px!important;right:10px!important;padding:6px 10px!important;
+  font-size:12px!important;opacity:.78;background:rgba(10,14,20,.78)!important}
+#btn-call-car:hover,#btn-fleet:hover{opacity:1}
+body:not(.cms-open) #btn-finish{right:18px!important;bottom:92px!important;
+  padding:8px 14px!important;font-size:13px!important}
+#btn-action{min-width:150px;height:54px;font-size:15px;right:18px;bottom:22px}
+#toast{top:13%;font-size:15.5px;padding:9px 18px;background:rgba(10,14,20,.88)}
+#guide{top:14%!important;font-size:13.5px!important;padding:11px 18px!important;
+  background:rgba(10,14,20,.85)!important}
+#phone{top:50px;right:10px;width:262px;background:rgba(10,14,20,.85)}
+#car-panel{right:10px;bottom:96px;width:272px;background:rgba(10,14,20,.85)}
+#progress-wrap{bottom:104px;width:min(380px,86vw);padding:10px 14px}
+#paint-bar{bottom:16px!important;padding:6px 10px!important;font-size:12px!important;
+  background:rgba(10,14,20,.8)!important}
+#paint-bar button{width:27px!important;height:27px!important}
+#paint-cov,#clean-bar{bottom:58px!important;padding:5px 12px!important;
+  font-size:12px!important;background:rgba(10,14,20,.8)!important}
+#tutorial-skip{top:112px}
+#dialogue{width:min(560px,94vw);padding:12px 15px;font-size:13.5px}
+@media (max-width:1180px){
+  #objective{top:48px;max-width:50vw}
+  #job-card{top:48px;width:228px;max-width:228px}
+  #hud-clock{display:none}
+}
+@media (max-width:760px){
+  #objective{top:92px;max-width:92vw}
+  #btn-call-car{top:auto!important;bottom:164px}
+  #btn-fleet{top:auto!important;bottom:204px}
+  #tutorial-skip{top:150px}
+}
+/* Reference-sim step flow: one active task highlighted, rest dim */
+#job-tasks li.active{background:rgba(255,179,0,.16);color:#ffe9a8;font-weight:800;
+  border-radius:7px;padding-left:7px;margin-left:-7px}
+#job-tasks li.todo{opacity:.55}
+#objective::before{content:"NEXT STEP"}
+
+/* ===== Core-only HUD (27 Dec, reference-sim simple) =====
+   Always on screen: money, next step (objective), contextual action.
+   Everything else — level/XP/clock, quest detail, panel & tool buttons,
+   call/fleet — lives behind the ☰ menu toggle. Nothing is removed;
+   it just stops stacking on the playfield. */
+#hud-level,#xp-wrap,#hud-clock{display:none!important}
+body.hud-menu-open #hud-level{display:block!important}
+body.hud-menu-open #xp-wrap{display:block!important}
+body.hud-menu-open #hud-clock{display:block!important}
+#hud-top .icon-btn{display:none}
+#hud-top #btn-hud-menu{display:block;opacity:.85}
+body.hud-menu-open #hud-top .icon-btn{display:block}
+#job-card{display:none!important}
+body.hud-menu-open #job-card{display:block!important}
+body.hud-menu-open #job-card.hidden{display:none!important}
+#btn-call-car,#btn-fleet{display:none!important}
+body.hud-menu-open #btn-call-car,body.hud-menu-open #btn-fleet{display:block!important}
+body.cinematic #btn-hud-menu{display:none}
+@media (max-width:760px){
+  /* mobile: quest detail still reachable via ☰ */
+  body.hud-menu-open #job-card{display:block!important;top:92px;width:230px}
+}
+
 </style>
 </head>
 <body>
@@ -567,6 +654,7 @@ body.cinematic #tutorial-skip{display:none}
     <div class="pill" id="hud-jobs">🔧 0 job</div>
     <div class="pill" id="hud-clock">🕘 09:00</div>
     <div id="xp-wrap"><div id="xp-bar"></div><span id="xp-text">XP 0/100</span></div>
+    <button class="icon-btn" id="btn-hud-menu" data-tip="Menu: quest, panels & tools" aria-label="Toggle menu panels">☰</button>
     <button class="icon-btn" id="btn-camera" data-tip="First / third-person camera" aria-label="First or third-person camera (V)">🎥<span class="kbd">V</span></button>
     <button class="icon-btn" id="btn-cinematic" data-tip="Cinematic camera / photo mode" aria-label="Cinematic camera or photo mode (F)">🎬<span class="kbd">F</span></button>
     <button class="icon-btn" id="btn-parts" data-tip="Parts, disassembly & orders" aria-label="Parts and orders (B)">🔩<span class="kbd">B</span></button>
@@ -5243,9 +5331,10 @@ else
       }
     });
   }
-  /* Batasi tekstur model maks 1024px: hemat memori GPU + upload lebih cepat */
+  /* Batasi tekstur model maks 2048px (27 Des: cap 1024 membuat close-up
+     burik; sumber Grab3D 2048 kini dipakai penuh, memori GPU masih wajar) */
   function capTexture(tex, cap) {
-    cap = cap || 1024;
+    cap = cap || 2048;
     if (!tex || !tex.image || tex.__capped) return;
     var img = tex.image, w = img.width || 0, h = img.height || 0;
     if (Math.max(w, h) <= cap) { tex.__capped = true; return; }
@@ -5282,7 +5371,7 @@ else
           if (envMats.indexOf(m) < 0) { m.userData.envBase = base; envMats.push(m); }
         }
         ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap'].forEach(function (k) {
-          if (m[k]) { m[k].anisotropy = 4; capTexture(m[k], opts.texCap); }
+          if (m[k]) { m[k].anisotropy = 8; capTexture(m[k], opts.texCap); }
         });
       });
     });
@@ -6383,7 +6472,7 @@ else
         undefined, function () { /* tanpa tekstur: warna dasar */ });
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.repeat.set(repeatX, repeatY);
-      t.anisotropy = 4;
+      t.anisotropy = 8;
       if (srgb) t.encoding = THREE.sRGBEncoding;
       return t;
     }
@@ -6490,14 +6579,14 @@ else
   'use strict';
   var KEY = 'carServiceSimulatorSaveV1';
   var DEFAULTS = { money: 50000, /* $50 starting balance (internal /1000 = USD) */ xp: 0, level: 1, day: 1, jobsDone: 0, muted: false,
-    quality: 'medium', shadows: true, volume: 0.8, sensitivity: 1,
+    quality: 'high', shadows: true, volume: 0.8, sensitivity: 1,
     reputation: 70, ratingTotal: 0, reviews: 0, upWrench: 0, upScanner: 0, upLift: 0,
     upBay: 0, upLounge: 0, challengesDone: 0, restorations: 0, historyJson: '[]',
     inventoryJson: '{"oli":2,"aki":1,"kampas":2,"ban":1,"busi":4,"filter":2,"coolant":1,"oliTransmisi":1}',
     employees: 0, achievementsJson: '[]', financeJson: '[]', customersJson: '{}',
     controlsJson: '{"action":"e","camera":"v","cinematic":"f","photo":"p","hud":"h","obd":"o"}',
     volMusic: 0.5, volSfx: 0.9, volAmbient: 0.6, volCustomer: 0.8,
-    resolution: 1, tutorialSeen: false, dailyDate: '', dailyJobs: 0, dailyRevenue: 0,
+    resolution: 1.3, gfxV: 2, tutorialSeen: false, dailyDate: '', dailyJobs: 0, dailyRevenue: 0,
     dailyClaimed: false, totalRevenue: 0, complaints: 0, qcPassed: 0, testDrives: 0 };
   var RANGES = { money: [-100000000, 1000000000], xp: [0, 100000], level: [1, 99],
     day: [1, 100000], jobsDone: [0, 1000000], volume: [0, 1], sensitivity: [0.2, 3],
@@ -6526,6 +6615,14 @@ else
       out[k] = v;
     }
     if (['low', 'medium', 'high'].indexOf(out.quality) < 0) out.quality = 'high';
+    /* Migrasi sekali (27 Des, koreksi "grafik burik"): save lama yang masih
+       persis default lama (medium + 100%) dinaikkan ke high + 130% tajam.
+       Pilihan eksplisit lain tidak disentuh; gfxV mencegah migrasi ulang
+       setelah pemain menurunkan sendiri di Settings. */
+    if (data && data.gfxV !== 2 && out.quality === 'medium' && out.resolution === 1) {
+      out.quality = 'high'; out.resolution = 1.3;
+    }
+    out.gfxV = 2;
     return out;
   }
   function load() {
@@ -7748,7 +7845,7 @@ else
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     draw(c.getContext('2d'), w, h);
     var tex = new THREE.CanvasTexture(c);
-    tex.anisotropy = 4;
+    tex.anisotropy = 8;
     return tex;
   }
   function noise(g, w, h, n, alpha) {
@@ -9198,20 +9295,27 @@ else
     $('job-title').textContent = job.icon + ' ' + job.name;
     $('job-desc').textContent = job.customer + ' · ' + job.carName + ' — ' + job.desc;
     var ul = $('job-tasks'); ul.innerHTML = '';
-    job.tasks.forEach(function (t) {
+    /* One active task at a time (reference workshop-sim flow):
+       done = check, active = highlighted arrow, upcoming = dim. */
+    var activeIdx = job.tasks.findIndex(function (t) { return !t.done; });
+    job.tasks.forEach(function (t, i) {
       var li = document.createElement('li');
-      var mark = t.done ? '✓' : (t.inspected ? '◐' : '○');
+      var mark = t.done ? '✓' : (i === activeIdx ? '▶' : '○');
       li.textContent = mark + ' ' + t.label;
-      if (t.done) li.className = 'done';
+      li.className = t.done ? 'done' : (i === activeIdx ? 'active' : 'todo');
       ul.appendChild(li);
     });
     $('job-reward').textContent = 'Payment ' + rupiah(job.reward) + ' · +' + job.xp + ' XP';
   }
 
-  function setHint(text) {
-    $('hint').textContent = text || '';
+  function setHint(text, stage) {
+    /* stage = current step of the workshop loop (ORDER / INSPECT /
+       REMOVE-REPAIR-REFIT / QC & TEST / PAYMENT), shown as a prefix so
+       the player always knows which step of the job they are on. */
+    var full = text && stage ? stage + ' — ' + text : (text || '');
+    $('hint').textContent = full;
     var ob = $('objective');
-    if (ob) { ob.textContent = text || ''; ob.classList.toggle('hidden', !text); }
+    if (ob) { ob.textContent = full; ob.classList.toggle('hidden', !text); }
   }
   function setAction(label, enabled) {
     var btn = $('btn-action');
@@ -9442,7 +9546,7 @@ else
   var inventory = parseJson(state.inventoryJson, {});
   var achievements = parseJson(state.achievementsJson, []);
   var custMemory = parseJson(state.customersJson, {});
-  var adaptBase = 1, adaptScale = 1, adaptCooldown = 0;
+  var adaptBase = 1, adaptScale = 1, adaptCooldown = 12; /* ~6 dtk grace muat aset: jangan turunkan resolusi karena hitch awal */
   var clockMin = 9 * 60; /* jam bengkel 09:00, maju selama main */
   var queuePreview = [];
   /* Replay 20 dtk: ring buffer slot pra-alokasi (1200 frame).
@@ -9460,7 +9564,7 @@ else
     powerPreference: 'high-performance' });
   /* Cap awal 1.5 (applySettings menimpa per kualitas sebelum frame pertama):
      hindari alokasi buffer 2x di layar retina yang langsung dibuang. */
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -9502,7 +9606,7 @@ else
   scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xfff2d9, 1.05);
   sun.position.set(10, 16, 12); sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536); /* applySettings: 512/1024/1536 per kualitas */
+  sun.shadow.mapSize.set(2048, 2048); /* applySettings: 512/1536/2048 per kualitas */
   sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
   sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
   sun.shadow.bias = -0.0004;
@@ -9827,14 +9931,15 @@ else
     var smk = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8),
       new THREE.MeshBasicMaterial({ color: 0x9e9e9e, transparent: true, opacity: 0.35 }));
     smk.visible = false; scene.add(smk); smoke.push(smk);
-    var fom = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8),
+    var fom = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8),
       new THREE.MeshBasicMaterial({ color: 0xe3f2fd, transparent: true, opacity: 0.7 }));
     fom.visible = false; scene.add(fom); foam.push(fom);
   }
   var sparks = [];
-  for (var si = 0; si < 10; si++) {
-    var sp = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 6),
-      new THREE.MeshBasicMaterial({ color: 0xffd54a }));
+  for (var si = 0; si < 26; si++) {
+    var sp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffd54a, transparent: true,
+        opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
     sp.visible = false; scene.add(sp); sparks.push(sp);
   }
 
@@ -9920,11 +10025,11 @@ else
     d.position.set((Math.random() - 0.5) * 13, 0.4 + Math.random() * 3.6, (Math.random() - 0.5) * 13);
     scene.add(d); dust.push(d);
   }
-  for (var wi = 0; wi < 14; wi++) {
-    var wtr = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6),
+  for (var wi = 0; wi < 22; wi++) {
+    var wtr = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6),
       new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.8 }));
     wtr.visible = false; scene.add(wtr); spray.push(wtr);
-    var drp = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6),
+    var drp = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 6),
       new THREE.MeshBasicMaterial({ color: 0x3a2a00, transparent: true, opacity: 0.9 }));
     drp.visible = false; scene.add(drp); drips.push(drp);
   }
@@ -10136,7 +10241,7 @@ else
         window.Jobs.generate(state.level, custMemory)];
     }
     window.UI.showJob(nextJob);
-    window.UI.setHint('Next customer: ' + nextJob.customer + ' (' + nextJob.carName + ')');
+    window.UI.setHint('Next customer: ' + nextJob.customer + ' (' + nextJob.carName + ')', 'STEP 1 · ORDER');
     window.UI.setAction('✅ Accept Job', true);
     if (customer) scene.remove(customer);
     if (parkedCar) { scene.remove(parkedCar); parkedCar = null; }
@@ -10150,7 +10255,7 @@ else
     customer.position.set(1.2, 0, 11.2);
     scene.add(customer);
     custState = 'toCashier'; custTarget = new THREE.Vector3(-4.55, 0, 5.15);
-    window.UI.setHint(nextJob.customer + ' is parking and walking to the cashier…');
+    window.UI.setHint(nextJob.customer + ' is parking and walking to the cashier…', 'STEP 1 · ORDER');
     phoneNotify('New customer: ' + nextJob.customer + ' — ' + nextJob.name +
       '\nQueue: ' + queuePreview.map(function (q) { return q.customer; }).join(', '));
     var qNext = queuePreview.shift();
@@ -10223,7 +10328,7 @@ else
     selected = false; $('car-panel').classList.add('hidden');
     phase = 'carIn';
     window.UI.setAction(null);
-    window.UI.setHint(job.customer + ' is entering the workshop…');
+    window.UI.setHint(job.customer + ' is entering the workshop…', 'STEP 2 · INSPECT');
     carAnim = { from: 17, to: 0, t: 0, dur: 2.6, onDone: function () {
       phase = 'work';
       jobStartAt = performance.now();
@@ -10267,18 +10372,18 @@ else
     window.UI.showJob(job);
     var task = currentTask();
     if (phase === 'qc') {
-      window.UI.setHint('✅ Final QC: starter, lights, brakes, leaks — press E near the car');
+      window.UI.setHint('✅ Final QC: starter, lights, brakes, leaks — press E near the car', 'STEP 5 · QC & TEST');
       window.UI.setAction('✅ QC & Hand Over', !busy);
       return;
     }
     if (!task) return;
     var pointLabel = window.CarFactory.POINTS[task.point].label;
     if (!task.inspected) {
-      window.UI.setHint('🔍 Walk to the yellow marker at the ' + pointLabel + ', then inspect');
+      window.UI.setHint('🔍 Walk to the yellow marker at the ' + pointLabel + ', then inspect', 'STEP 2 · INSPECT');
       window.UI.setAction('🔍 Inspect ' + pointLabel, nearTask(task) && !busy);
     } else {
-      window.UI.setHint('🔧 Repair: ' + task.label);
-      window.UI.setAction('🔧 Repair', nearTask(task) && !busy);
+      window.UI.setHint('🔧 Remove, repair/replace, then refit: ' + task.label, 'STEP 3-4 · REPAIR');
+      window.UI.setAction('🔧 Repair / Replace', nearTask(task) && !busy);
     }
   }
 
@@ -10380,7 +10485,7 @@ else
           : nextJob.customer + ' is parking and walking to the cashier\u2026');
         window.UI.setAction('\u2705 Accept Job', true);
       } else if (phase === 'done') {
-        window.UI.setHint('Service complete! Test drive, customize, or send the car home.');
+        window.UI.setHint('Service complete! Test drive, customize, or send the car home.', 'STEP 6 · PAYMENT');
       }
     }
   }
@@ -10614,7 +10719,7 @@ else
       b.addEventListener('click', pair[1]); el.appendChild(b);
     });
     el.classList.remove('hidden');
-    window.UI.setHint('Service complete! Test drive, customize, or send the car home.');
+    window.UI.setHint('Service complete! Test drive, customize, or send the car home.', 'STEP 6 · PAYMENT');
   }
   /* ---------- Test drive ---------- */
   function startTestDrive() {
@@ -10926,6 +11031,10 @@ else
     $('pause').classList.toggle('hidden', !paused);
   }
   $('btn-pause').addEventListener('click', togglePause);
+  /* Clean HUD: ☰ reveals quest detail + panel/tool buttons on demand */
+  $('btn-hud-menu').addEventListener('click', function () {
+    document.body.classList.toggle('hud-menu-open');
+  });
   $('btn-resume').addEventListener('click', togglePause);
   $('btn-menu').addEventListener('click', function () {
     paused = false; $('pause').classList.add('hidden');
@@ -10976,12 +11085,12 @@ else
 
   function applySettings() {
     var q = state.quality;
-    var baseRatio = q === 'low' ? 1 : q === 'medium' ? Math.min(window.devicePixelRatio, 1.25) : Math.min(window.devicePixelRatio, 1.5);
+    var baseRatio = q === 'low' ? 1 : q === 'medium' ? Math.min(window.devicePixelRatio, 1.5) : Math.min(window.devicePixelRatio, 2);
     adaptBase = Math.max(0.5, Math.min(2, baseRatio * (state.resolution || 1)));
     renderer.setPixelRatio(adaptBase * (adaptScale || 1));
     renderer.shadowMap.enabled = !!state.shadows;
     sun.castShadow = !!state.shadows;
-    sun.shadow.mapSize.set(q === 'low' ? 512 : q === 'medium' ? 1024 : 1536, q === 'low' ? 512 : q === 'medium' ? 1024 : 1536);
+    sun.shadow.mapSize.set(q === 'low' ? 512 : q === 'medium' ? 1536 : 2048, q === 'low' ? 512 : q === 'medium' ? 1536 : 2048);
     if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
     window.UI.Sound.setVolume(state.volume);
     scene.traverse(function (o) { if (o.material) o.material.needsUpdate = true; });
@@ -11323,6 +11432,9 @@ else
         marker.position.set(p.x, 0, p.z);
         marker.userData.ball.position.y = p.y + 0.45 + Math.sin(t * 4) * 0.12;
         marker.userData.ball.material.emissive.setHex(ct.inspected ? 0x2e7d32 : 0xff8f00);
+        var mp = 1 + Math.sin(t * 4) * 0.18;
+        if (marker.userData.ring) marker.userData.ring.scale.set(mp, mp, 1);
+        if (marker.userData.cone) marker.userData.cone.position.y = 0.3 + Math.sin(t * 4) * 0.07;
         if (!busy) updateWorkUi(); /* segarkan tombol saat mendekat/menjauh */
       } else if (tutorialActive && phase === 'idle' && nextJob &&
           (custState === 'toCashier' || custState === 'atCashier')) {
@@ -11346,8 +11458,9 @@ else
         sp.visible = actKind === 'engine' && !!car;
         if (sp.visible) {
           var ph = (t * 2.4 + i / sparks.length) % 1;
-          sp.position.set(car.position.x + Math.sin(i * 2.4) * 0.5 * ph,
-            1.15 + ph * 0.8, car.position.z - 1.55 + Math.cos(i * 1.7) * 0.4 * ph);
+          sp.position.set(car.position.x + Math.sin(i * 2.4) * 0.85 * ph,
+            1.1 + ph * 1.05, car.position.z - 1.55 + Math.cos(i * 1.7) * 0.65 * ph);
+          sp.material.opacity = 0.95 * (1 - ph * 0.6);
           sp.material.color.setHex(ph < 0.5 ? 0xffd54a : 0xff7043);
         }
       });
@@ -11392,7 +11505,7 @@ else
               custState = 'atCashier'; customer.rotation.y = -Math.PI / 2;
               custWaitSince = performance.now();
               if (phase === 'idle' && nextJob) {
-                if (!tutorialActive) window.UI.setHint('💬 ' + nextJob.customer + ' at the cashier — approach and press E to talk');
+                if (!tutorialActive) window.UI.setHint('💬 ' + nextJob.customer + ' at the cashier — approach and press E to talk', 'STEP 1 · ORDER');
                 window.UI.toast('🔔 ' + nextJob.customer + ' arrived at the cashier. Press E for dialogue.', 3200);
                 if (window.UI.Sound.notify) window.UI.Sound.notify();
               }
@@ -11725,18 +11838,20 @@ else
        sampel FPS (dulu satu pindah tab bisa menurunkan resolusi adaptif). */
     if (rawDt <= 0.25) { fpsFrames++; fpsTime += rawDt; }
     if (fpsTime >= 0.5) { fpsNow = Math.round(fpsFrames / fpsTime); fpsFrames = 0; fpsTime = 0;
-      /* adaptive resolution: hold 45+ FPS on ordinary laptops.
-         Berlaku juga di menu (orbit menu beban render sama) supaya PLAY
-         mulai dari skala yang sudah pas; turun lebih cepat (cooldown
-         2 jendela = 1 dtk, langkah 0.16: lantai 0.68 tercapai ~2 dtk,
-         dulu ~7 dtk), naik tetap lambat anti-osilasi. */
+      /* Adaptive resolution, sharpness-first (27 Des: lantai lama 0.68
+         membuat render 68% lalu di-upscale = burik, keluhan utama bos).
+         Sekarang hanya turun bila FPS benar-benar berat (<34), langkah
+         kecil 0.08, lantai 0.85 — dengan default 130% hasil terburuk
+         1.3*0.85 = 1.105, tetap di atas resolusi native, tidak burik.
+         Naik kembali bila >55 FPS. Mesin lemah tetap bisa memilih
+         Low / 70% manual di Settings. */
       if (!paused && adaptCooldown-- <= 0) {
-        if (fpsNow > 0 && fpsNow < 42 && adaptScale > 0.68) {
-          adaptScale = Math.max(0.68, adaptScale - 0.16);
-          renderer.setPixelRatio(adaptBase * adaptScale); adaptCooldown = 2;
-        } else if (fpsNow > 57 && adaptScale < 1) {
-          adaptScale = Math.min(1, adaptScale + 0.08);
-          renderer.setPixelRatio(adaptBase * adaptScale); adaptCooldown = 10;
+        if (fpsNow > 0 && fpsNow < 34 && adaptScale > 0.85) {
+          adaptScale = Math.max(0.85, adaptScale - 0.08);
+          renderer.setPixelRatio(adaptBase * adaptScale); adaptCooldown = 4;
+        } else if (fpsNow > 55 && adaptScale < 1) {
+          adaptScale = Math.min(1, adaptScale + 0.05);
+          renderer.setPixelRatio(adaptBase * adaptScale); adaptCooldown = 8;
         }
       }
     }
@@ -12982,7 +13097,7 @@ else
     paintPlanes.push(plane);
   });
   var coverage = 0, fanOn = true, mist = null;
-  var covBar = document.createElement('div');
+  var covBar = document.createElement('div'); covBar.id = 'paint-cov';
   covBar.style.cssText = 'position:fixed;left:50%;bottom:150px;transform:translateX(-50%);' +
     'z-index:62;background:rgba(10,14,20,.85);color:#fff;border-radius:10px;' +
     'padding:7px 14px;font:700 13px system-ui;display:none';
@@ -13394,7 +13509,7 @@ else
       localStorage.setItem('carServiceGuideSeen', '1');
     } catch (e) {}
     guide.classList.remove('ws-hidden');
-    setTimeout(function () { guide.classList.add('ws-hidden'); }, 10000);
+    setTimeout(function () { guide.classList.add('ws-hidden'); }, 6000);
   }
 
   /* ---------- Neon sign dusk ---------- */
@@ -13846,7 +13961,7 @@ else
     '.ws-hidden{display:none!important}';
   document.head.appendChild(style);
   var hud = document.createElement('div');
-  hud.id = 'emotion-hud';
+  hud.id = 'emotion-hud'; hud.className = 'ws-hidden';
   hud.innerHTML =
     '<div class="emo" title="Boss anger">😡 Boss <span id="anger-v"></span>' +
     '<div class="bar"><div class="fill" id="anger-fill" style="background:#ef4444"></div></div></div>' +
@@ -14148,7 +14263,10 @@ else
     }
     if (patience > 60) tick._patStage = 0;
     tick._patience = patience;
-    hud.classList.toggle('ws-hidden', phase === 'menu');
+    /* Clean HUD (27 Des): panel emosi hanya muncul saat penting
+       (bos marah / stres tinggi / kesabaran menipis), bukan permanen. */
+    hud.classList.toggle('ws-hidden', phase === 'menu' ||
+      !(bossAnger > 20 || stress > 50 || patience < 55));
   }
   requestAnimationFrame(tick);
 
@@ -15703,7 +15821,7 @@ else
     renderer.toneMappingExposure = 0.9; /* owner: too bright, toned down */
     if (renderer.shadowMap) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
   }
-  var maxAniso = Math.min(4, renderer && renderer.capabilities ? renderer.capabilities.getMaxAnisotropy() : 4);
+  var maxAniso = Math.min(8, renderer && renderer.capabilities ? renderer.capabilities.getMaxAnisotropy() : 8);
 
   /* Soft radial contact-shadow texture (fake AO under car/people/props) */
   function blobTexture() {
@@ -15770,9 +15888,10 @@ else
   function detailTexture(kind) {
     if (detailTexture._c && detailTexture._c[kind]) return detailTexture._c[kind];
     detailTexture._c = detailTexture._c || {};
-    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var c = document.createElement('canvas'); c.width = c.height = 512;
     var g = c.getContext('2d');
-    g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, 512, 512);
+    g.scale(2, 2); /* gambar di ruang 256, hasil 512: close-up tidak burik */
     var rnd = (function (seed) { return function () {
       seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; })(12345);
     function speckle(n, a, rMax) {
@@ -15963,7 +16082,7 @@ else
       if (o.isSprite && o.scale.y < o.scale.x * 0.5) {
         /* name labels only (wide sprites). Waypoints/emotes/puffs are
            square sprites owned by qol/fx — never override their visible. */
-        if (o.scale.x > 0.62 && o.position.y > 1.8) o.scale.set(0.62, 0.14, 1);
+        if (o.scale.x > 0.5 && o.position.y > 1.8) o.scale.set(0.5, 0.115, 1);
         labels.push(o);
       }
     });
@@ -16013,7 +16132,8 @@ else
     labels.forEach(function (sp) {
       if (!labelsOn || hudHidden) { sp.visible = false; return; }
       sp.getWorldPosition(tmpV);
-      sp.visible = camera.position.distanceTo(tmpV) > 3.2;
+      var ld = camera.position.distanceTo(tmpV);
+      sp.visible = ld > 3.2 && ld < 14; /* jauh: teks kecil burik, sembunyikan */
     });
     var carNow = B.getCar && B.getCar();
     if (carBlob && carNow) {
