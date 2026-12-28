@@ -11935,7 +11935,7 @@ else
     frameNo++;
     /* rawDt besar = tab baru aktif lagi / hitch muat aset: jangan racuni
        sampel FPS (dulu satu pindah tab bisa menurunkan resolusi adaptif). */
-    if (rawDt <= 0.25) { fpsFrames++; fpsTime += rawDt; }
+    fpsFrames++; fpsTime += Math.min(rawDt, 0.25); /* cap, bukan buang: mesin <4 FPS tetap terukur */
     if (fpsTime >= 0.5) { fpsNow = Math.round(fpsFrames / fpsTime); fpsFrames = 0; fpsTime = 0;
       /* Adaptive resolution, sharpness-first (27 Des: lantai lama 0.68
          membuat render 68% lalu di-upscale = burik, keluhan utama bos).
